@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Pro Services - Accueil</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+   <style>
+
+    /* ── AVANTAGES ── */
+    .why-section { background: var(--white); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .why-item {
+      text-align: center; padding: 36px 24px;
+      background: var(--off-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-100);
+      transition: all var(--trans);
+    }
+    .why-item:hover { background: var(--white); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .why-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; color: var(--blue);
+      margin: 0 auto 18px;
+      transition: all var(--trans);
+    }
+    .why-item:hover .why-icon { background: var(--blue); color: var(--white); }
+    .why-title { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .why-desc  { font-size: 13.5px; color: var(--gray-500); line-height: 1.65; }
+
+    @media (max-width: 1024px) {
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<body class="fade-page">
+ <div id="loader">
+        <div class="spinner"></div>
+          <p style="letter-spacing: 1px; font-size: 0.9rem; font-weight: 500;">PREMIUM PRO SERVICES</p>
+        <p>Chargement...</p>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                Premium<span>Pro</span>
+            </a>
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-item ">Accueil</a></li>
+                   
+                    <li><a href="formations.html" class="nav-item ">Formations</a></li>
+                 
+                    <li><a href="promo.html" class="nav-item active">Promo</a></li>
+                    <li><a href="contact.html" class="btn-cta">Contactez-nous</a></li>
+                </ul>
+                <button class="burger-menu" id="burger-menu" aria-label="Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+    <main>
+         <!-- ═══ POURQUOI CHOISIR NOS PROMOS ═══ -->
+        <section class="section why-section">
+            <div class="container">
+            <div class="reveal" style="text-align:center;max-width:520px;margin:0 auto 52px;">
+                <span class="eyebrow dark"><i class="bi bi-shield-check"></i> Nos garanties</span>
+                <h2 class="section-title">Pourquoi nos offres sont uniques</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-item reveal d1">
+                <div class="why-icon"><i class="bi bi-clock-history"></i></div>
+                <div class="why-title">Délais respectés</div>
+                <p class="why-desc">Nous livrons dans les délais convenus. Toujours. Sans exception.</p>
+                </div>
+                <div class="why-item reveal d2">
+                <div class="why-icon"><i class="bi bi-award"></i></div>
+                <div class="why-title">Qualité garantie</div>
+                <p class="why-desc">Chaque projet est soigné, testé et validé avant livraison.</p>
+                </div>
+                <div class="why-item reveal d3">
+                <div class="why-icon"><i class="bi bi-headset"></i></div>
+                <div class="why-title">Support inclus</div>
+                <p class="why-desc">30 jours de support gratuit après chaque livraison de projet.</p>
+                </div>
+                <div class="why-item reveal d4">
+                <div class="why-icon"><i class="bi bi-wallet2"></i></div>
+                <div class="why-title">Prix transparents</div>
+                <p class="why-desc">Aucun frais caché. Le prix affiché est le prix final.</p>
+                </div>
+            </div>
+            </div>
+        </section>
+        
+  <!-- ═══ CTA WHATSAPP ═══ -->
+        <section class="section" style="background:var(--dark);text-align:center;">
+            <div class="container reveal">
+            <span class="eyebrow"><i class="bi bi-whatsapp"></i> Contact rapide</span>
+            <h2 class="section-title white" style="margin-top:16px;">Une question sur une offre ?</h2>
+            <p class="lead">Écrivez-nous directement sur WhatsApp. Réponse garantie en moins de 2h pendant les heures ouvrées.</p>
+            <!-- ✏️ Remplace le numéro -->
+            <a href="https://wa.me/22606248959?text=Bonjour%20Premium%20Pro%20Services%2C%20j%27ai%20une%20question%20sur%20vos%20promotions." target="_blank" class="btn btn-primary btn-lg" style="margin-top:32px;">
+                <i class="bi bi-whatsapp"></i> Nous écrire sur WhatsApp
+            </a>
+            </div>
+        </section>
+
+    </main>
+ 
+    <footer class="premium-footer">
+    
+        <div class="footer-video-container">
+            <video autoplay loop muted playsinline poster="assets/videos/gg.mp4" class="footer-video">
+                <source src="assets/videos/gg.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas les vidéos HTML5.
+            </video>
+            <div class="footer-overlay"></div>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-grid">
+                
+                <div class="footer-col brand-col fade-in">
+                    <a href="#" class="footer-logo">Premium<span>Pro</span></a>
+                    <p class="brand-desc">Des solutions digitales avant-gardistes pour propulser votre entreprise vers de nouveaux sommets de performance.</p>
+                </div>
+
+                <div class="footer-col fade-in">
+                    <h3 class="footer-heading">Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                      
+                        <li><a href="formations.html">Formations</a></li>
+                 
+                    </ul>
+                </div>
+
+                <div class="footer-col fade-in ">
+                    <h3 class="footer-heading">Ressources</h3>
+                    <ul class="footer-links">
+                   
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Mentions Légales</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col newsletter-col fade-in">
+                    <h3 class="footer-heading">Restez Connecté</h3>
+                    <p class="brand-desc" style="font-size: 0.85rem; margin-bottom: 15px;">Inscrivez-vous pour recevoir nos dernières innovations.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <input type="email" class="newsletter-input" placeholder="Votre adresse email..." required>
+                        <button type="submit" class="newsletter-btn">S'abonner</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Premium Pro Services. Tous droits réservés.</p>
+            </div>
+        </div>
+
+    </footer>
+    <div class="wa-float">
+        <div class="wa-tip">Discutons sur WhatsApp 👋</div>
+        <a class="wa-btn" href="https://wa.me/22606248959" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.74 5.49 2.04 7.8L.5 31.5l7.9-2.07A15.42 15.42 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.07a13.5 13.5 0 01-6.88-1.88l-.49-.29-5.1 1.34 1.37-5-.32-.52A13.57 13.57 0 1116 28.57zm7.44-10.13c-.41-.2-2.4-1.18-2.77-1.32-.37-.13-.64-.2-.91.2-.27.4-1.04 1.32-1.28 1.59-.23.27-.47.3-.88.1-.4-.2-1.7-.63-3.24-2-1.2-1.07-2-2.39-2.24-2.79-.23-.41-.02-.63.18-.83.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.18-1.24-2.99-.33-.78-.67-.67-.91-.68h-.78c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.34s1.43 3.87 1.63 4.14c.2.27 2.82 4.3 6.83 6.03.95.41 1.7.66 2.28.84.96.3 1.83.26 2.52.16.77-.12 2.4-.98 2.74-1.93.33-.94.33-1.75.23-1.92-.1-.17-.37-.27-.78-.47z"/>
+            </svg>
+        </a>
+        </div>
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            document.body.classList.add('loaded');
+            if(loader) {
+                loader.classList.add('hidden');
+            }
+        });
+    </script>
+  </body>
+</html>

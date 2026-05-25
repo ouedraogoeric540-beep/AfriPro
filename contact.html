@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Premium Pro Services - Contact</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="assets/js/script.js" defer></script>
+  <style>
+
+    /* ── LAYOUT CONTACT ── */
+
+    /* ── PANNEAU INFO ── */
+    .info-panel {
+      background: var(--dark);
+      padding: 56px 48px;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    .info-panel::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 260px; height: 260px;
+      background: rgba(37,99,235,0.12);
+      border-radius: 50%;
+    }
+    .info-panel::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 200px; height: 200px;
+      background: rgba(37,99,235,0.08);
+      border-radius: 50%;
+    }
+
+    .info-panel h2 {
+      font-family: var(--font-head);
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--white); margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .info-panel > div > p {
+      color: rgba(255,255,255,0.45);
+      font-size: 14px; line-height: 1.75;
+      margin-bottom: 48px;
+    }
+
+    .info-icon {
+      width: 46px; height: 46px; min-width: 46px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: var(--blue-light);
+      transition: all var(--trans);
+    }
+
+    /* Dispo badge */
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+    /* Réseaux sociaux */
+    .info-socials {
+      margin-top: auto; padding-top: 40px;
+      display: flex; gap: 10px;
+    }
+    .info-socials a {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.45); font-size: 16px;
+      transition: all var(--trans);
+    }
+    .info-socials a:hover {
+      background: var(--blue); border-color: var(--blue);
+      color: var(--white); transform: translateY(-3px);
+    }
+
+    /* ── PANNEAU FORMULAIRE ── */
+    .form-panel { padding: 56px 52px; }
+
+
+    /* ── CARTE GOOGLE MAPS ── */
+    .map-wrap {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      height: 340px;
+      border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-sm);
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── FAQ ── */
+    .faq-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .faq-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all var(--trans);
+    }
+    .faq-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--blue); }
+    .faq-q {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; font-weight: 700; color: var(--dark);
+      margin-bottom: 12px;
+    }
+    .faq-q i { color: var(--blue); font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .faq-a { font-size: 14px; color: var(--gray-500); line-height: 1.75; }
+
+    /* ── CANAUX RAPIDES ── */
+    .channels-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .channel-card {
+      background: var(--white); border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg); padding: 28px 24px;
+      text-align: center; transition: all var(--trans);
+      text-decoration: none; color: inherit; display: block;
+    }
+    .channel-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .channel-icon {
+      width: 60px; height: 60px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin: 0 auto 18px;
+    }
+    .ch-wa  .channel-icon { background: #dcfce7; color: #16a34a; }
+    .ch-em  .channel-icon { background: #dbeafe; color: var(--blue); }
+    .ch-ph  .channel-icon { background: #fef3c7; color: #d97706; }
+    .channel-name { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .channel-detail { font-size: 13px; color: var(--gray-500); margin-bottom: 12px; }
+    .channel-action { font-size: 12px; font-weight: 700; color: var(--blue); display: inline-flex; align-items: center; gap: 5px; transition: gap var(--trans); }
+    .channel-card:hover .channel-action { gap: 9px; }
+
+    @media (max-width: 960px) {
+      .info-panel { padding: 40px 32px; }
+      .form-panel { padding: 40px 32px; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .channels-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .channels-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 400px) {
+      .channels-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+</head>
+<body class="fade-page">
+  
+    <div id="loader">
+        <div class="spinner"></div>
+          <p style="letter-spacing: 1px; font-size: 0.9rem; font-weight: 500;">PREMIUM PRO SERVICES</p>
+        <p>Chargement...</p>
+    </div>
+
+  <!-- En-tête -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="index.html" class="logo">Premium<span>Pro</span></a>
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-item">Accueil</a></li>
+          <li><a href="formations.html" class="nav-item">Formations</a></li>
+          <li><a href="promo.html" class="nav-item">Promo</a></li>
+          <li><a href="contact.html" class="btn-cta active">Contactez-nous</a></li>
+        </ul>
+        <button class="burger-menu" id="burger-menu" aria-label="Menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+     <!-- ═══ CANAUX RAPIDES ═══ -->
+  <section class="section-sm" style="background:var(--off-white);">
+    <div class="container">
+      <div class="channels-grid">
+
+        <!-- WhatsApp -->
+        <a class="channel-card ch-wa reveal d1"
+           href="https://wa.me/22606248959?text=Bonjour%20Premium%20Pro%20Services%2C%20j%27ai%20un%20projet%20%C3%A0%20vous%20soumettre."
+           target="_blank" rel="noopener">
+          <div class="channel-icon"><i class="bi bi-whatsapp"></i></div>
+          <div class="channel-name">WhatsApp</div>
+          <!-- ✏️ Remplace le numéro -->
+          <div class="channel-detail">+226 06 24 89 59<br><small>Réponse en moins de 2h</small></div>
+          <span class="channel-action">Envoyer un message <i class="bi bi-arrow-right"></i></span>
+        </a>
+
+        <!-- Email -->
+        <a class="channel-card ch-em reveal d2"
+           href="mailto:ouedraogoe080@gmail.com">
+          <div class="channel-icon"><i class="bi bi-envelope"></i></div>
+          <div class="channel-name">Email</div>
+          <div class="channel-detail">ouedraogoe080@gmail.com<br><small>Réponse sous 24h</small></div>
+          <span class="channel-action">Envoyer un email <i class="bi bi-arrow-right"></i></span>
+        </a>
+
+        <!-- Formulaire -->
+        <a class="channel-card ch-ph reveal d3" href="#formulaire">
+          <div class="channel-icon"><i class="bi bi-file-earmark-text"></i></div>
+          <div class="channel-name">Formulaire</div>
+          <div class="channel-detail">Décrivez votre projet<br><small>Devis personnalisé gratuit</small></div>
+          <span class="channel-action">Remplir le formulaire <i class="bi bi-arrow-right"></i></span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Zone de Texte Intégrée au Design Global -->
+  <div class="container chois-container">
+    <div class="chois-card">
+      <h3 class="fw-bold mb-3" style="color: #fff;">Pourquoi nous contacter ?</h3>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate! Molestias, voluptate.
+      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Similique, autem itaque unde architecto, ipsum repellat ipsam praesentium quidem minima quos labore, dolor doloremque dolores in provident modi suscipit! Sit cumque ab iste vero inventore repudiandae repellat quo voluptas dicta vitae quae itaque aliquam omnis eaque.
+    </div>
+  </div>
+ 
+
+  <!-- Formulaire et Informations de Contact -->
+  <div class="container">
+    <div class="contact-wrapper row g-0">
+      
+      <!-- Panneau vidéo gauche -->
+      <div class="col-lg-5 info-panel">
+        <video autoplay muted loop playsinline class="info-video">
+          <source src="assets/videos/app.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la vidéo.
+        </video>
+        <div class="info-overlay"></div>
+
+        <div class="info-content">
+          <h2 class="fw-bold mb-4">On reste en contact ?</h2>
+          <p class="opacity-75 mb-5">Une question ou une opportunité ? N'hésitez pas à m'envoyer un message.</p>
+
+          <div class="d-flex align-items-center mb-4">
+            <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="small opacity-50">Email professionnel</div>
+              <div class="fw-bold"><a href="mailto:ouedraogoe080@gmail.com" class="contact-link">ouedraogoe080@gmail.com</a></div>
+            </div>
+          </div>
+           <div class="d-flex align-items-center mb-4">
+              <div class="info-icon"><i class="bi bi-clock"></i></div>
+              <div>
+                <div class="small opacity-50">Horaires</div>
+                <div class="fw-bold">Lun – Sam &nbsp;|&nbsp; 8h – 18h</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center mb-4">
+              <div class="info-icon"><i class="bi bi-lightning-charge"></i></div>
+              <div>
+                <div class="small opacity-50">Délai de réponse</div>
+                <div class="fw-bold">Sous 24h ouvrées garanties</div>
+              </div>
+            </div>
+
+          <div class="d-flex align-items-center mb-4">
+            <div class="contact-icon-box"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <div class="small opacity-50">Localisation</div>
+              <div class="fw-bold"><a href="http://maps.google.com/?q=Ouagadougou, Burkina Faso" target="_blank" class="contact-link">Ouagadougou, Burkina Faso</a></div>
+            </div>
+          </div>
+        </div>
+                     <!-- Réseaux sociaux — ✏️ Remplace # par tes vrais liens -->
+            <div class="info-socials">
+ 
+              <a href="https://wa.me/22606248959" target="_blank" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            </div>
+
+
+      </div>
+
+
+      <!-- Panneau formulaire droite -->
+      <div class="col-lg-7 form-panel">
+        <form method="POST" action="">
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <label class="form-label small fw-bold">Nom Complet</label>
+              <input type="text" class="form-control" name="nom" placeholder="John Doe" required>
+            </div>
+            <div class="col-md-6 mb-4">
+              <label class="form-label small fw-bold">Votre Email</label>
+              <input type="email" class="form-control" name="email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label small fw-bold">Objet</label>
+            <input type="text" class="form-control" name="objet" placeholder="Demande de devis..." required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label small fw-bold">Message</label>
+            <textarea class="form-control" name="message" rows="5" placeholder="Votre message détaillé ici..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-send w-100">
+            <i class="fas fa-paper-plane me-2"></i> Envoyer le message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+    <!-- ═══ CARTE ═══ -->
+  <section class="section-sm" style="background:var(--off-white);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:36px;">
+        <span class="eyebrow dark"><i class="bi bi-geo-alt-fill"></i> Où nous trouver</span>
+        <h2 class="section-title" style="margin-top:12px;">Notre localisation</h2>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d123752.40710985888!2d-1.5862!3d12.371457!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xe2ebe97c56f1021%3A0x1437f76a9e840da2!2sOuagadougou%2C%20Burkina%20Faso!5e0!3m2!1sfr!2s!4v1700000000000"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Localisation Premium Pro Services">
+        </iframe>
+      </div>
+    </div>
+  </section>
+   <!-- ═══ FAQ ═══ -->
+  <section class="section" style="background:var(--white);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:540px;margin:0 auto 52px;">
+        <span class="eyebrow dark"><i class="bi bi-patch-question"></i> Questions fréquentes</span>
+        <h2 class="section-title" style="margin-top:12px;">Avant de nous écrire</h2>
+      </div>
+      <div class="faq-grid">
+
+        <div class="faq-card reveal d1">
+          <div class="faq-q"><i class="bi bi-question-circle-fill"></i> Combien coûte un site web ?</div>
+          <p class="faq-a">Nos sites vitrines démarrent à 80 000 FCFA et les boutiques e-commerce à partir de 350 000 FCFA. Chaque projet est unique, nous vous proposons un devis personnalisé gratuit sous 24h.</p>
+        </div>
+
+        <div class="faq-card reveal d2">
+          <div class="faq-q"><i class="bi bi-question-circle-fill"></i> Quel délai pour livrer mon projet ?</div>
+          <p class="faq-a">Un site vitrine est livré en 5 à 10 jours ouvrés. Un logiciel sur mesure prend 2 à 6 semaines selon la complexité. Nous respectons toujours les délais convenus dès le départ.</p>
+        </div>
+
+        <div class="faq-card reveal d3">
+          <div class="faq-q"><i class="bi bi-question-circle-fill"></i> Proposez-vous des formations à distance ?</div>
+          <p class="faq-a">Oui ! Toutes nos formations sont disponibles en présentiel à Ouagadougou et en ligne via Zoom ou WhatsApp. Les supports de cours sont fournis à chaque apprenant.</p>
+        </div>
+
+        <div class="faq-card reveal d4">
+          <div class="faq-q"><i class="bi bi-question-circle-fill"></i> Y a-t-il un suivi après livraison ?</div>
+          <p class="faq-a">Absolument. Chaque projet inclut 30 jours de support gratuit après livraison. Des contrats de maintenance mensuelle sont disponibles pour assurer la continuité de votre outil.</p>
+        </div>
+
+        <div class="faq-card reveal d1">
+          <div class="faq-q"><i class="bi bi-question-circle-fill"></i> Puis-je payer en plusieurs fois ?</div>
+          <p class="faq-a">Oui, nous proposons des modalités de paiement flexibles. En général : 50% au démarrage, 50% à la livraison. Des arrangements spéciaux peuvent être convenus selon les projets.</p>
+        </div>
+
+        <div class="faq-card reveal d2">
+          <div class="faq-q"><i class="bi bi-question-circle-fill"></i> Travaillez-vous hors de Ouagadougou ?</div>
+          <p class="faq-a">Oui ! Nous travaillons avec des clients dans tout le Burkina Faso et en Afrique de l'Ouest. Les réunions et suivis se font par WhatsApp, Zoom ou téléphone selon votre préférence.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA FINAL ═══ -->
+  <section class="section" style="background:var(--dark);text-align:center;">
+    <div class="container reveal">
+      <span class="eyebrow"><i class="bi bi-rocket-takeoff-fill"></i> Prêt à démarrer ?</span>
+      <h2 class="section-title white" style="margin-top:16px;">Votre projet mérite<br>le meilleur.</h2>
+      <p class="lead" style="margin:0 auto 36px;">Écrivez-nous maintenant ou discutez directement sur WhatsApp.<br>Réponse garantie sous 24h.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="mailto:ouedraogoe080@gmail.com" class="btn btn-primary btn-lg">
+          <i class="bi bi-envelope"></i> Écrire un email
+        </a>
+        <!-- ✏️ Remplace le numéro -->
+        <a href="https://wa.me/22606248959?text=Bonjour%20Premium%20Pro%20Services%2C%20j%27ai%20un%20projet%20%C3%A0%20vous%20soumettre." target="_blank" class="btn btn-ghost btn-lg">
+          <i class="bi bi-whatsapp"></i> WhatsApp direct
+        </a>
+      </div>
+    </div>
+  </section>
+  </main>
+  <!-- Pied de page (Footer) -->
+  <footer class="premium-footer">
+    <div class="footer-video-container">
+      <video autoplay loop muted playsinline class="footer-video">
+        <source src="assets/videos/gg.mp4" type="video/mp4">
+      </video>
+      <div class="footer-overlay"></div>
+    </div>
+
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-col brand-col fade-in">
+          <a href="#" class="footer-logo">Premium<span>Pro</span></a>
+          <p class="brand-desc">Des solutions digitales avant-gardistes pour propulser votre entreprise vers de nouveaux sommets de performance.</p>
+        </div>
+        <div class="footer-col fade-in">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="formations.html">Formations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col fade-in">
+          <h3 class="footer-heading">Ressources</h3>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Mentions Légales</a></li>
+            <li><a href="#">Confidentialité</a></li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter-col fade-in">
+          <h3 class="footer-heading">Restez Connecté</h3>
+          <form class="newsletter-form" onsubmit="event.preventDefault();">
+            <input type="email" class="newsletter-input" placeholder="Votre adresse email..." required>
+            <button type="submit" class="newsletter-btn">S'abonner</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Premium Pro Services. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- WHATSAPP FLOTTANT — ✏️ Remplace le numéro -->
+<div class="wa-float">
+  <div class="wa-tip">Discutons sur WhatsApp 👋</div>
+  <a class="wa-btn"
+     href="https://wa.me/22606248959?text=Bonjour%20Premium%20Pro%20Services!"
+     target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.74 5.49 2.04 7.8L.5 31.5l7.9-2.07A15.42 15.42 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.07a13.5 13.5 0 01-6.88-1.88l-.49-.29-5.1 1.34 1.37-5-.32-.52A13.57 13.57 0 1116 28.57zm7.44-10.13c-.41-.2-2.4-1.18-2.77-1.32-.37-.13-.64-.2-.91.2-.27.4-1.04 1.32-1.28 1.59-.23.27-.47.3-.88.1-.4-.2-1.7-.63-3.24-2-1.2-1.07-2-2.39-2.24-2.79-.23-.41-.02-.63.18-.83.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.14-.27.07-.5-.03-.7-.1-.2-.9-2.18-1.24-2.99-.33-.78-.67-.67-.91-.68h-.78c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.34s1.43 3.87 1.63 4.14c.2.27 2.82 4.3 6.83 6.03.95.41 1.7.66 2.28.84.96.3 1.83.26 2.52.16.77-.12 2.4-.98 2.74-1.93.33-.94.33-1.75.23-1.92-.1-.17-.37-.27-.78-.47z"/>
+    </svg>
+  </a>
+</div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+      <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            document.body.classList.add('loaded');
+            if(loader) {
+                loader.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
